@@ -262,3 +262,7 @@ h3 { font-size:14px; }
 .timeline-income { color:#3f79bb; font-weight:650; }
 .timeline-month:hover,.timeline-month:focus-visible { border-color:#85a9cd; background:#f1f6fa; }
 @media(max-width:700px){ .linechart { width:710px; } .linechart-detail summary { font-size:12px; } .linechart-scroll::after { content:none; } }
+
+/* v1.3 — Revisión de propuestas. */
+.proposal { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:12px 0; border-top:1px solid #e8edf1; }
+.proposal-actions { display:flex; flex-wrap:wrap; gap:8px; }
