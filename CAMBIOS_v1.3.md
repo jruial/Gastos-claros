@@ -1,15 +1,29 @@
 # Gastos Claros v1.3 experimental
 
-## Prueba de gastos inteligentes
+## Probar la recepción de Apple Pay
 
-En un navegador o perfil de pruebas separado, abre Ajustes y datos y pulsa **Simular pago de Apple Pay**. La propuesta ficticia aparece en Inicio. Puedes revisarla, corregir sus campos, confirmar su registro o descartarla. Los movimientos confirmados durante esta prueba se identifican como simulados.
+Abre Inicio y pulsa **Recibir gasto**. También está disponible en Ajustes y datos. Pega un aviso JSON de Atajos o abre un archivo JSON local. La propuesta aparece en Inicio para revisar, modificar, confirmar o descartar. Los gastos solo entran en los totales al confirmar.
 
-La clasificación utiliza las nueve categorías de v1.2. Se advierte si existe un movimiento de importe similar y fecha próxima; los movimientos idénticos no se añaden desde una propuesta.
+Ejemplo ficticio:
 
-La prueba funciona exclusivamente con datos locales. Todavía está pendiente comprobar los campos que devuelve Atajos en un pago real y decidir el mecanismo de entrega a la aplicación. La simulación no accede a Wallet ni a ningún banco.
+    {"merchant":"Mercadona","amount":37.50,"currency":"EUR","date":"2026-12-21"}
+
+Atajos puede preparar este formato con una acción Diccionario que contenga estas claves:
+- merchant: nombre del comercio.
+- amount: importe positivo numérico.
+- currency: EUR (solo para pagos en euros).
+- date: fecha de la operación en formato AAAA-MM-DD.
+
+Convierte el diccionario a texto JSON; copia con la opción Solo local, o guarda el JSON en Archivos > En mi iPhone. Se recomienda probar primero con un diccionario fijo ficticio; posteriormente se asignarán las variables reales de la automatización Transacción. Un aviso genérico de Atajos permite recordar al usuario que tiene un gasto pendiente. El usuario abre la app y pega o importa el aviso. La aplicación no solicita acceso al portapapeles de fondo ni publica el aviso en una URL.
+
+Conservar la acción **Vista rápida** en la prueba de Wallet permite comprobar los campos reales, que todavía están pendientes de validar en el iPhone.
+
+En Ajustes también puedes pulsar **Simular pago de Apple Pay**. Los movimientos confirmados durante esa simulación se identifican como simulados.
+
+La clasificación utiliza las nueve categorías de v1.2. Se advierte si existe un movimiento de importe similar y fecha próxima; se bloquean movimientos idénticos.
 
 ## Compatibilidad y publicación
 
 Se conserva la clave de almacenamiento local gastos-claros-v1 y el formato de copia JSON versión 1. Los respaldos de v1.2 se pueden restaurar desde Ajustes. El respaldo JSON guarda los movimientos ya confirmados.
 
-Usa únicamente copias ficticias en la prueba. Para evitar mezclar datos, utiliza un perfil de navegador u origen local diferente al de producción. Esta rama es experimental y no se debe desplegar sobre la dirección de v1.2 hasta que se apruebe.
+Usa únicamente datos ficticios en las pruebas y una dirección de origen distinta a la v1.2. La rama experimental no está desplegada sobre la dirección de producción. Mantener el código en un sitio estático permite que los avisos se procesen en el propio navegador.
