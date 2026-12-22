@@ -1,10 +1,11 @@
-const CACHE = 'gastos-claros-static-v1.3-experimental-2';
+const CACHE_PREFIX = 'gastos-claros-v13-pruebas-static-';
+const CACHE = CACHE_PREFIX + '1';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const request = event.request;
@@ -14,9 +15,9 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(request).then(response => {
       if (response.ok) { const clone = response.clone(); caches.open(CACHE).then(cache => cache.put(request, clone)); }
       return response;
-    }).catch(() => caches.match(request)));
+    }).catch(() => caches.open(CACHE).then(cache => cache.match(request))));
   } else {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+    event.respondWith(caches.open(CACHE).then(cache => cache.match(request)).then(cached => cached || fetch(request).then(response => {
       if (response.ok) { const clone = response.clone(); caches.open(CACHE).then(cache => cache.put(request, clone)); }
       return response;
     })));

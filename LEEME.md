@@ -1,4 +1,4 @@
-# Gastos Claros · Versión 1.2
+# Gastos Claros · Versión 1.3 experimental
 
 Primera versión de una aplicación sencilla de control de gastos mensuales para móvil, hecha en HTML, CSS y JavaScript sin librerías externas. El objetivo es registrar gastos de forma rápida, ver su distribución por categorías y comparar meses.
 
@@ -19,7 +19,7 @@ Primera versión de una aplicación sencilla de control de gastos mensuales para
 
 ## Cómo probar la actualización
 
-Si ya usas Gastos Claros, haz primero una **copia de seguridad JSON** desde Ajustes. Después publica los archivos de actualización en el mismo repositorio GitHub Pages de siempre y abre la dirección habitual. No desinstales la aplicación ni borres datos del navegador; se mantiene el almacenamiento local existente.
+Esta versión es exclusiva para pruebas. Abre https://gastos-claros-v13-pruebas.fullpitch16.chatgpt.site con datos ficticios. No publiques estos archivos sobre la dirección de producción ni cambies `main`. La clave local es `gastos-claros-v13-pruebas`; los datos de v1.2 no se leen automáticamente. El formato JSON de respaldo sigue siendo compatible. Consulta `CAMBIOS_v1.3.md`.
 
 ## Cómo instalarlo como app en el iPhone
 
@@ -59,7 +59,7 @@ Si ya usas Gastos Claros, haz primero una **copia de seguridad JSON** desde Ajus
 
 Desarrollado como prototipo de uso personal, sin garantías de disponibilidad ni de compatibilidad con los CSV de todos los bancos. Antes de confiar plenamente en sus resúmenes, conviene comparar un mes con el extracto bancario.
 
-## Actualizar de la v0.1 a la v1.1 sin perder movimientos
+## Nota histórica: actualizar de v0.1 a v1.1 sin perder movimientos (no aplicable a v1.3 de pruebas)
 
 1. **Antes de cambiar archivos**: abre la aplicación instalada en el móvil y descarga **Ajustes y datos → Copia de seguridad JSON**; guárdala fuera de la aplicación (Archivos/iCloud).
 2. Reemplaza únicamente el código estático en el mismo repositorio y bajo la **misma dirección web**; evita borrar datos del navegador o desinstalar la aplicación.

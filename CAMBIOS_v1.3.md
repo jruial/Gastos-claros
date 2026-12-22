@@ -24,6 +24,6 @@ La clasificación utiliza las nueve categorías de v1.2. Se advierte si existe u
 
 ## Compatibilidad y publicación
 
-Se conserva la clave de almacenamiento local gastos-claros-v1 y el formato de copia JSON versión 1. Los respaldos de v1.2 se pueden restaurar desde Ajustes. El respaldo JSON guarda los movimientos ya confirmados.
+El entorno experimental utiliza la clave de almacenamiento local `gastos-claros-v13-pruebas`, distinta de `gastos-claros-v1` de producción, y conserva el formato de copia JSON versión 1. Los respaldos de v1.2 son compatibles, pero solo se restauran mediante una acción explícita en Ajustes. El respaldo JSON guarda los movimientos ya confirmados. No se lee ni se migra automáticamente la base de producción.
 
-Usa únicamente datos ficticios en las pruebas y una dirección de origen distinta a la v1.2. La rama experimental no está desplegada sobre la dirección de producción. Mantener el código en un sitio estático permite que los avisos se procesen en el propio navegador.
+Usa únicamente datos ficticios en las pruebas y una dirección de origen distinta a la v1.2. La rama experimental se mantiene separada de `main`. El despliegue de pruebas utiliza el origen HTTPS https://gastos-claros-v13-pruebas.fullpitch16.chatgpt.site en vez de `https://jruial.github.io/Gastos-claros/`. No cambiar la configuración de GitHub Pages de producción. El manifiesto de instalación identifica la app como Gastos 1.3 y el service worker solo elimina sus propias cachés antiguas. Mantener el código en un sitio estático permite que los avisos se procesen en el propio navegador.
